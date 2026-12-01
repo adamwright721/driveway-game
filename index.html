@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Clean the Driveway! | A&amp;W Softwash</title>
+<meta name="description" content="45 seconds. One filthy driveway. Scrub away the dirt, algae and mildew, then get a free estimate for your own. A&amp;W Softwash, Ocala &amp; Belleview, FL.">
+<meta name="theme-color" content="#0d2a44">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A&amp;W Softwash">
+<meta property="og:title" content="Clean the Driveway! Can you beat 45 seconds?">
+<meta property="og:description" content="Scrub away the dirt, algae and mildew in 45 seconds. Then get a free estimate for YOUR driveway. A&amp;W Softwash, Ocala &amp; Belleview, FL.">
+<!-- TODO: replace with the hosted public URL of og-image.png once the game is hosted -->
+<meta property="og:image" content="https://adamwright721.github.io/driveway-game/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clean the Driveway! Can you beat 45 seconds?">
+<meta name="twitter:description" content="Scrub away the dirt, algae and mildew in 45 seconds. Then get a free estimate for YOUR driveway.">
+<meta name="twitter:image" content="https://adamwright721.github.io/driveway-game/og-image.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;background:#0b1d2e;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+#game{position:absolute;top:0;left:50%;transform:translateX(-50%);overflow:hidden;background:#4f9a3c;box-shadow:0 0 40px rgba(0,0,0,.5)}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#hud{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;pointer-events:none;
+  background:linear-gradient(#0d2a44f2,#0d2a44d9 70%,#0d2a4400);transition:opacity .25s}
+#hud .r1{display:flex;align-items:center;justify-content:space-between;height:24px}
+.logo{font-weight:900;letter-spacing:.06em;font-size:13px;display:flex;align-items:center;gap:6px}
+.logo b{background:#1c7be6;border-radius:5px;padding:2px 6px;font-size:13px;letter-spacing:.02em}
+#mute{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:manipulation;position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:30}
+#mute svg{width:20px;height:20px}
+#hud .r2{display:flex;align-items:center;gap:10px;margin-top:6px}
+#time{font-weight:900;font-size:22px;min-width:64px;text-align:center;background:#00000055;border-radius:10px;padding:2px 8px;font-variant-numeric:tabular-nums;border:2px solid #ffffff44}
+#time.low{background:#d62b2b;border-color:#ffb3b3;animation:pulse .5s infinite alternate}
+#bar{flex:1;height:18px;border-radius:9px;background:#00000066;border:2px solid #ffffff55;overflow:hidden;position:relative}
+#fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#34c6ff,#8ff0ff);border-radius:9px;transition:width .08s linear}
+#pct{font-weight:900;font-size:20px;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+@keyframes pulse{to{transform:scale(1.08)}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;
+  background:radial-gradient(ellipse at 50% 40%,#0d2a44aa,#06121ee6);touch-action:pan-y;z-index:20}
+.hidden{display:none!important}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;letter-spacing:.08em}
+.brand b{background:#1c7be6;border-radius:8px;padding:4px 10px;letter-spacing:.02em;box-shadow:0 3px 0 #0f4c97}
+.brandsub{font-size:12px;opacity:.8;margin-top:6px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:44px;line-height:1;margin:26px 0 12px;text-align:center;font-weight:900;text-shadow:0 4px 0 #0f4c97,0 8px 18px #0008;letter-spacing:-.01em}
+h1 span{color:#ffd23f}
+.how{font-size:17px;text-align:center;max-width:290px;line-height:1.35;opacity:.95;margin:0 0 26px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:900;border:0;border-radius:16px;cursor:pointer;color:#fff;font-family:inherit;touch-action:manipulation}
+.btn.primary{background:linear-gradient(#ffd23f,#ffb300);color:#3a2600;font-size:22px;height:64px;width:100%;max-width:330px;box-shadow:0 5px 0 #b57a00,0 10px 22px #0006}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #b57a00}
+#play{animation:bob 1.1s ease-in-out infinite;font-size:30px;height:78px;max-width:280px;border-radius:22px}
+@keyframes bob{50%{box-shadow:0 5px 0 #b57a00,0 0 0 9px #ffd23f66,0 10px 22px #0006}}
+.btn.secondary{background:#1c7be6;font-size:18px;height:50px;width:100%;max-width:330px;box-shadow:0 4px 0 #0f4c97}
+.btn.ghost{background:#ffffff1f;font-size:16px;height:42px;width:100%;max-width:330px;border:2px solid #ffffff55}
+.fine{font-size:12px;opacity:.75;margin-top:22px;text-align:center}
+#hint{position:absolute;left:0;right:0;bottom:22%;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:10}
+#hint .t{font-weight:900;font-size:24px;text-shadow:0 3px 8px #000a;background:#0d2a44cc;border-radius:14px;padding:8px 16px}
+#finger{width:44px;height:44px;border-radius:50%;background:#ffffffaa;border:3px solid #fff;margin-top:14px;animation:swipe 1.4s ease-in-out infinite;box-shadow:0 0 0 10px #ffffff33}
+@keyframes swipe{0%{transform:translateX(-70px)}50%{transform:translateX(70px)}100%{transform:translateX(-70px)}}
+#banner{position:absolute;left:0;right:0;top:34%;text-align:center;font-weight:900;font-size:52px;text-shadow:0 5px 0 #0f4c97,0 10px 24px #000a;pointer-events:none;z-index:15;transform:scale(0);color:#ffd23f}
+#banner.show{animation:pop .5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{transform:scale(1)}}
+#end{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:20px}
+#end .card{width:100%;max-width:350px;margin:auto;display:flex;flex-direction:column;align-items:center;animation:slide .5s ease-out}
+@keyframes slide{from{transform:translateY(40px);opacity:0}}
+.kicker{font-size:15px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8ff0ff;margin-bottom:8px}
+.resrow{display:flex;gap:12px;width:100%;align-items:stretch;justify-content:center}
+.thumbs{display:flex;gap:8px}
+figure{margin:0;text-align:center}
+figure canvas{display:block;width:88px;height:163px;border-radius:8px;border:3px solid #fff;background:#444;box-shadow:0 4px 12px #0008}
+figcaption{font-size:11px;font-weight:900;letter-spacing:.12em;margin-top:5px}
+.score{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ffffff14;border:2px solid #ffffff33;border-radius:14px;padding:8px 6px;min-width:0}
+.rank{font-weight:900;font-size:19px;color:#ffd23f;text-align:center;line-height:1.1}
+.stars{font-size:18px;color:#ffd23f;letter-spacing:2px;margin:4px 0}
+.big{font-weight:900;font-size:44px;line-height:1}
+.sm{font-size:13px;opacity:.9;margin-top:2px}
+.best{font-size:11px;opacity:.7;margin-top:6px}
+#end h2{font-size:27px;line-height:1.1;text-align:center;margin:16px 0 6px;font-weight:900;text-shadow:0 3px 0 #0f4c97}
+#end p{margin:0 0 14px;text-align:center;font-size:14px;opacity:.9}
+#end .btn{margin-bottom:9px}
+#yes{animation:bob 1.2s ease-in-out infinite}
+#site{color:#8ff0ff;font-size:13px;text-decoration:underline;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="game">
+  <canvas id="c"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="r1"><div class="logo"><b>A&amp;W</b>SOFTWASH</div></div>
+    <div class="r2"><div id="time">0:45</div><div id="bar"><i id="fill"></i></div><div id="pct">0%</div></div>
+  </div>
+  <button id="mute" aria-label="Toggle sound" title="Sound"></button>
+
+  <div id="hint" class="hidden"><div class="t">Drag to clean!</div><div id="finger"></div></div>
+  <div id="banner"></div>
+
+  <div id="start" class="screen">
+    <div class="brand"><b>A&amp;W</b>SOFTWASH</div>
+    <div class="brandsub">Ocala &middot; Belleview, FL</div>
+    <h1>Clean the<br><span>Driveway!</span></h1>
+    <p class="how">Drag to scrub away the dirt, algae and mildew. You get 45 seconds.</p>
+    <button id="play" class="btn primary">PLAY</button>
+    <div class="fine">Tap sound button to mute</div>
+  </div>
+
+  <div id="end" class="screen hidden">
+    <div class="card">
+      <div class="kicker" id="endTitle">Time's up!</div>
+      <div class="resrow">
+        <div class="thumbs">
+          <figure><canvas id="tb" width="176" height="326"></canvas><figcaption>BEFORE</figcaption></figure>
+          <figure><canvas id="ta" width="176" height="326"></canvas><figcaption>AFTER</figcaption></figure>
+        </div>
+        <div class="score">
+          <div class="rank" id="rank">Pro Washer</div>
+          <div class="stars" id="stars">&#9733;&#9733;&#9733;</div>
+          <div class="big" id="endPct">0%</div>
+          <div class="sm">clean in <b id="endTime">45s</b></div>
+          <div class="best" id="best"></div>
+        </div>
+      </div>
+      <h2>Want YOUR driveway this clean?</h2>
+      <p>Dirt, algae and mildew gone. Pressure cleaned in Ocala &amp; Belleview.</p>
+      <a id="yes" class="btn primary" href="https://zolato.ai/f/k3O9w2vwu11uFL2uZp4bq5NG" target="_blank" rel="noopener">Yes! Get my free estimate</a>
+      <a id="call" class="btn secondary" href="tel:+13522390534">Call (352) 239-0534</a>
+      <button id="again" class="btn ghost">Play again</button>
+      <a id="site" href="https://awsoftwash.com" target="_blank" rel="noopener">awsoftwash.com</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ================= constants ================= */
+var DW=270, DH=500;        // driveway size in logical units
+var CR=19;                 // cleaner radius (logical units) -> 30 wide
+var VMAX=225;              // max cleaner speed, logical units / second (it trails your finger)
+var TOUCH_OFFSET=46;       // cleaner sits this far above a touching finger
+var TOTAL=45;              // seconds
+var DONE=96;               // % clean that counts as finished
+var CELL=3, GW=Math.ceil(DW/CELL), GH=Math.ceil(DH/CELL);
+var S=2;                   // dirt canvas pixels per logical unit
+var SPEC={ cr:CR, vmax:VMAX };
+
+function $(id){return document.getElementById(id);}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+
+var game=$('game'), canvas=$('c'), ctx=canvas.getContext('2d');
+var u=1, W=360, H=760, dX=45, dY=190, cssW=360, cssH=760, dpr=1;
+var bg=null, concrete=null;
+
+/* ================= state ================= */
+var state='start';     // start | ready | play | ending | end
+var T=TOTAL, endReason='', dirtAlpha=1, bannerT=0;
+var grid=new Uint8Array(GW*GH), cleaned=0;
+var dirt=mk(DW*S,DH*S), dctx=dirt.getContext('2d');
+var dirtBefore=mk(DW*S,DH*S);
+var wet=mk(DW*S,DH*S), wctx=wet.getContext('2d');
+var wetSegs=[], parts=[], sparks=[];
+var cx=DW/2, cy=DH-60, moving=false, speed=0, spin=0;
+var ptr={down:false,x:0,y:0,touch:false};
+var muted=false;
+
+/* ================= concrete texture ================= */
+function makeConcrete(){
+  var c=mk(DW*S,DH*S), g=c.getContext('2d'), r=mulberry32(77);
+  g.fillStyle='#e6e4dc'; g.fillRect(0,0,c.width,c.height);
+  // soft blotchy tone variation
+  var lf=mk(9,16), lg=lf.getContext('2d'), im=lg.createImageData(9,16);
+  for(var i=0;i<9*16;i++){var v=200+r()*40;im.data[i*4]=v;im.data[i*4+1]=v-2;im.data[i*4+2]=v-8;im.data[i*4+3]=90;}
+  lg.putImageData(im,0,0); g.imageSmoothingEnabled=true; g.drawImage(lf,0,0,c.width,c.height);
+  // speckle
+  for(var k=0;k<7000;k++){var s=r();g.fillStyle=s<.5?'rgba(120,118,110,'+(.06+r()*.14)+')':'rgba(255,255,255,'+(.15+r()*.3)+')';var sz=1+r()*2;g.fillRect(r()*c.width,r()*c.height,sz,sz);}
+  // broom lines
+  g.strokeStyle='rgba(150,146,136,.10)';g.lineWidth=1;
+  for(var b=0;b<260;b++){var y=r()*c.height,x=r()*c.width;g.beginPath();g.moveTo(x,y);g.lineTo(x+20+r()*60,y);g.stroke();}
+  // expansion joints
+  [125,250,375].forEach(function(jy){
+    g.fillStyle='rgba(70,68,62,.55)';g.fillRect(0,jy*S-1.5,c.width,3);
+    g.fillStyle='rgba(255,255,255,.6)';g.fillRect(0,jy*S+1.5,c.width,1.5);
+  });
+  // edges
+  g.strokeStyle='rgba(90,88,80,.5)';g.lineWidth=3;g.strokeRect(1.5,0,c.width-3,c.height);
+  return c;
+}
+
+/* ================= dirt generation ================= */
+function circ(g,x,y,rad){g.beginPath();g.arc(x,y,rad,0,6.2832);g.fill();}
+function genDirt(seed){
+  var r=mulberry32(seed), g=dctx, w=dirt.width, h=dirt.height;
+  g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.globalAlpha=1; g.clearRect(0,0,w,h);
+  g.imageSmoothingEnabled=true;
+  function field(cols,rows,alpha){
+    var f=mk(cols,rows), fg=f.getContext('2d'), im=fg.createImageData(cols,rows);
+    for(var i=0;i<cols*rows;i++){
+      var v=r(), R,G,B;
+      if(v<.35){R=108;G=98;B=76;}            // brown grime
+      else if(v<.65){R=66;G=88;B=52;}        // green algae
+      else if(v<.85){R=84;G=84;B=72;}        // grey film
+      else {R=40;G=44;B=38;}                 // dark mildew
+      im.data[i*4]=R;im.data[i*4+1]=G;im.data[i*4+2]=B;im.data[i*4+3]=Math.round(255*(alpha[0]+r()*alpha[1]));
+    }
+    fg.putImageData(im,0,0); g.drawImage(f,0,0,w,h);
+  }
+  field(8,14,[.55,.25]);   // big soft areas (always covers everything)
+  field(18,32,[.15,.35]);
+  field(40,72,[.0,.35]);
+  // tire lanes
+  [0.27,0.73].forEach(function(p){
+    var lg=g.createLinearGradient(w*p-60,0,w*p+60,0);
+    lg.addColorStop(0,'rgba(30,28,22,0)');lg.addColorStop(.5,'rgba(30,28,22,.30)');lg.addColorStop(1,'rgba(30,28,22,0)');
+    g.fillStyle=lg;g.fillRect(w*p-60,0,120,h);
+  });
+  // edge algae (near grass)
+  for(var e=0;e<90;e++){
+    var side=r()<.5, ex=side?r()*34:w-r()*34, ey=r()*h;
+    g.fillStyle='rgba('+(48+r()*30|0)+','+(78+r()*30|0)+','+(36+r()*20|0)+','+(.2+r()*.35)+')';
+    circ(g,ex,ey,5+r()*13);
+  }
+  // blotchy clusters via random walks
+  var pal=[[38,46,30],[26,28,24],[62,86,38],[88,108,50],[74,58,38],[48,66,44],[18,20,18],[110,92,60]];
+  for(var i=0;i<85;i++){
+    var x=r()*w, y=r()*h, n=18+r()*55, c=pal[(r()*pal.length)|0], rad=5+r()*13;
+    for(var j=0;j<n;j++){
+      x+=(r()-.5)*rad*1.3; y+=(r()-.5)*rad*1.3;
+      g.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+(.14+r()*.3)+')';
+      circ(g,x,y,rad*(.4+r()*.8));
+    }
+  }
+  // joints collect algae
+  [125,250,375].forEach(function(jy){
+    for(var k=0;k<160;k++){
+      var jx=r()*w, jyy=jy*S+(r()-.5)*14;
+      g.fillStyle=r()<.6?'rgba(40,66,32,'+(.25+r()*.35)+')':'rgba(20,22,18,'+(.25+r()*.3)+')';
+      circ(g,jx,jyy,2+r()*7);
+    }
+  });
+  // mildew speckle clusters
+  for(var q=0;q<90;q++){
+    var qx=r()*w,qy=r()*h;
+    for(var m=0;m<26;m++){
+      g.fillStyle='rgba(16,18,14,'+(.3+r()*.4)+')';
+      circ(g,qx+(r()-.5)*70,qy+(r()-.5)*70,.8+r()*2.4);
+    }
+  }
+  // oil stains
+  for(var o=0;o<3;o++){
+    var ox=w*(.2+r()*.6),oy=h*(.15+r()*.7),or=30+r()*30;
+    var og=g.createRadialGradient(ox,oy,2,ox,oy,or);
+    og.addColorStop(0,'rgba(30,22,14,.75)');og.addColorStop(.6,'rgba(40,30,20,.35)');og.addColorStop(1,'rgba(40,30,20,0)');
+    g.fillStyle=og;circ(g,ox,oy,or);
+  }
+  // reset progress + snapshot
+  grid.fill(0);cleaned=0;wetSegs.length=0;dirtAlpha=1;
+  var bg2=dirtBefore.getContext('2d');bg2.clearRect(0,0,w,h);bg2.drawImage(dirt,0,0);
+}
+
+/* ================= scene background ================= */
+function buildBg(){
+  bg=mk(Math.round(cssW*dpr),Math.round(cssH*dpr));
+  var g=bg.getContext('2d'), r=mulberry32(5);
+  g.setTransform(dpr*u,0,0,dpr*u,0,0);
+  // lawn
+  g.fillStyle='#4f9a3c';g.fillRect(0,0,W,H);
+  for(var i=0;i<2600;i++){
+    var gx=r()*W, gy=r()*H, sh=r();
+    g.strokeStyle=sh<.4?'#468c35':sh<.8?'#5aa845':'#3d7d2e';g.lineWidth=1;
+    g.beginPath();g.moveTo(gx,gy);g.lineTo(gx+(r()-.5)*3,gy-2-r()*4);g.stroke();
+  }
+  // house wall with siding
+  g.fillStyle='#ebe4d0';g.fillRect(0,0,W,dY);
+  g.strokeStyle='rgba(120,105,80,.22)';g.lineWidth=1;
+  for(var sy=0;sy<dY;sy+=9){g.beginPath();g.moveTo(0,sy+.5);g.lineTo(W,sy+.5);g.stroke();}
+  // eave shadow
+  var eg=g.createLinearGradient(0,0,0,40);eg.addColorStop(0,'rgba(0,0,0,.35)');eg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=eg;g.fillRect(0,0,W,40);
+  // foundation
+  g.fillStyle='#b9b6ac';g.fillRect(0,dY-7,W,7);
+  // side windows
+  [[3,dX-9],[dX+DW+9,W-3]].forEach(function(p){
+    var wx=p[0], ww=p[1]-p[0]; if(ww<22)return;
+    g.fillStyle='#fff';g.fillRect(wx-2,dY-96,ww+4,62);
+    g.fillStyle='#8fb7d6';g.fillRect(wx,dY-94,ww,58);
+    g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(wx,dY-94);g.lineTo(wx+ww*.6,dY-94);g.lineTo(wx,dY-36);g.fill();
+    g.fillStyle='#fff';g.fillRect(wx+ww/2-1,dY-94,2,58);
+  });
+  // garage door
+  var gx0=dX+8, gw=DW-16, gy0=dY-108;
+  g.fillStyle='#fff';g.fillRect(gx0-4,gy0-4,gw+8,106);
+  g.fillStyle='#f2efe8';g.fillRect(gx0,gy0,gw,100);
+  for(var p=0;p<4;p++){
+    g.fillStyle='rgba(0,0,0,.07)';g.fillRect(gx0,gy0+p*25+22,gw,3);
+    g.fillStyle='rgba(0,0,0,.05)';g.fillRect(gx0+6,gy0+p*25+3,gw-12,17);
+  }
+  for(var q=0;q<5;q++){g.fillStyle='#7ea6c4';g.fillRect(gx0+8+q*((gw-16)/5)+2,gy0+6,(gw-16)/5-4,10);}
+  g.fillStyle='#c7c2b4';g.fillRect(gx0+gw/2-14,gy0+80,28,4);
+  // bushes + flowers at foundation
+  [[12,dY-8,10],[34,dY-6,9],[W-12,dY-8,10],[W-34,dY-6,9]].forEach(function(b){
+    g.fillStyle='#2f6f2a';circ(g,b[0],b[1],b[2]);g.fillStyle='#3d8a34';circ(g,b[0]-2,b[1]-2,b[2]*.6);
+  });
+  for(var f=0;f<14;f++){g.fillStyle=['#ff6b8a','#ffd23f','#fff'][f%3];circ(g,(f<7?4+f*7:W-4-(f-7)*7),dY-8+(f%2)*5,1.6);}
+  // trees (top-down, partly offscreen)
+  [[-2,dY+170,36],[W+2,dY+300,38]].forEach(function(t){
+    g.fillStyle='rgba(0,0,0,.2)';circ(g,t[0]+5,t[1]+6,t[2]);
+    g.fillStyle='#2c6b2a';circ(g,t[0],t[1],t[2]);
+    g.fillStyle='#378a33';circ(g,t[0]-6,t[1]-6,t[2]*.7);
+    g.fillStyle='#46a03d';circ(g,t[0]-10,t[1]-10,t[2]*.35);
+  });
+  // driveway clean concrete
+  if(!concrete)concrete=makeConcrete();
+  g.imageSmoothingEnabled=true;g.drawImage(concrete,dX,dY,DW,DH);
+  // grass tufts over driveway edge
+  for(var tt=0;tt<70;tt++){
+    var left=r()<.5, tx=left?dX-1:dX+DW+1, ty=dY+r()*DH;
+    g.strokeStyle='#3d7d2e';g.lineWidth=1.2;g.beginPath();g.moveTo(tx,ty);g.lineTo(tx+(left?1:-1)*(1+r()*4),ty-2-r()*3);g.stroke();
+  }
+  // curb + road
+  var cy0=dY+DH;
+  g.fillStyle='#c9c7bf';g.fillRect(0,cy0,W,10);
+  g.fillStyle='#9a988f';g.fillRect(0,cy0+10,W,2);
+  g.fillStyle='#3a3d42';g.fillRect(0,cy0+12,W,H-cy0-12);
+  g.fillStyle='rgba(255,255,255,.04)';
+  for(var rr=0;rr<400;rr++){g.fillRect(r()*W,cy0+12+r()*(H-cy0),2,1);}
+  g.fillStyle='#f0c63a';for(var d=-10;d<W;d+=44){g.fillRect(d,H-24,26,3);}
+  // mailbox
+  g.fillStyle='rgba(0,0,0,.25)';g.fillRect(dX+DW+19,cy0-26,15,22);
+  g.fillStyle='#223';g.fillRect(dX+DW+16,cy0-30,14,22);
+  g.fillStyle='#c33';g.fillRect(dX+DW+28,cy0-28,3,9);
+}
+
+/* ================= layout ================= */
+function resize(){
+  var vw=window.innerWidth, vh=window.innerHeight;
+  var w=(vw/vh>0.62)?Math.round(vh*0.62):vw, h=vh;
+  game.style.width=w+'px';game.style.height=h+'px';
+  cssW=w;cssH=h;
+  u=Math.min(w/360,h/760);W=w/u;H=h/u;
+  dX=(W-DW)/2;dY=H-70-DH;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  buildBg();
+}
+window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',function(){setTimeout(resize,150);});
+
+/* ================= audio ================= */
+var actx=null, hiss=null, hum=null, master=null;
+function initAudio(){
+  if(actx){ if(actx.state==='suspended')actx.resume(); return; }
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+    actx=new AC();
+    master=actx.createGain();master.gain.value=muted?0:0.5;master.connect(actx.destination);
+    var len=actx.sampleRate*2, buf=actx.createBuffer(1,len,actx.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+    var src=actx.createBufferSource();src.buffer=buf;src.loop=true;
+    var bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2200;bp.Q.value=.7;
+    hiss=actx.createGain();hiss.gain.value=0;src.connect(bp);bp.connect(hiss);hiss.connect(master);src.start();
+    var o=actx.createOscillator();o.type='sawtooth';o.frequency.value=74;
+    var lp=actx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;
+    hum=actx.createGain();hum.gain.value=0;o.connect(lp);lp.connect(hum);hum.connect(master);o.start();
+  }catch(e){actx=null;}
+}
+function setSound(level){
+  if(!actx)return;
+  var t=actx.currentTime;
+  hiss.gain.setTargetAtTime(level*0.22,t,0.05);
+  hum.gain.setTargetAtTime(level*0.10,t,0.05);
+}
+function chime(win){
+  if(!actx||muted)return;
+  var t=actx.currentTime, notes=win?[523,659,784,1046]:[392,330];
+  notes.forEach(function(f,i){
+    var o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t+i*.12);g.gain.linearRampToValueAtTime(.3,t+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.12+.5);
+    o.connect(g);g.connect(master);o.start(t+i*.12);o.stop(t+i*.12+.55);
+  });
+}
+var ICON_ON='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>';
+var ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function paintMute(){$('mute').innerHTML=muted?ICON_OFF:ICON_ON;}
+$('mute').addEventListener('click',function(e){
+  e.stopPropagation();muted=!muted;paintMute();
+  if(actx){master.gain.setTargetAtTime(muted?0:0.5,actx.currentTime,0.02);}
+});
+
+/* ================= gameplay ================= */
+function markCells(x,y){
+  var r=CR*0.98, x0=Math.max(0,Math.floor((x-r)/CELL)), x1=Math.min(GW-1,Math.floor((x+r)/CELL));
+  var y0=Math.max(0,Math.floor((y-r)/CELL)), y1=Math.min(GH-1,Math.floor((y+r)/CELL)), r2=r*r;
+  for(var gy=y0;gy<=y1;gy++){var py=(gy+.5)*CELL-y;
+    for(var gx=x0;gx<=x1;gx++){var px=(gx+.5)*CELL-x;
+      if(px*px+py*py<=r2){var i=gy*GW+gx;if(!grid[i]){grid[i]=1;cleaned++;}}}}
+}
+function stamp(x0,y0,x1,y1,tnow){
+  var d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/4)),i;
+  for(i=1;i<=n;i++){markCells(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n);}
+  dctx.globalCompositeOperation='destination-out';dctx.globalAlpha=1;dctx.lineCap='round';dctx.lineJoin='round';
+  dctx.lineWidth=CR*2*S;dctx.strokeStyle='#000';
+  dctx.beginPath();dctx.moveTo(x0*S,y0*S);dctx.lineTo(x1*S,y1*S);dctx.stroke();
+  wetSegs.push({x0:x0,y0:y0,x1:x1,y1:y1,t:tnow});
+  if(Math.random()<.12){sparks.push({x:x1+(Math.random()-.5)*CR*1.6,y:y1+(Math.random()-.5)*CR*1.6,life:.55,max:.55});}
+}
+function pct(){return cleaned/(GW*GH)*100;}
+var simTime=0;
+function update(dt){
+  simTime+=dt;
+  if(state==='play'){
+    T-=dt;
+    if(ptr.down){
+      var tx=ptr.x, ty=ptr.y-(ptr.touch?TOUCH_OFFSET:0);
+      tx=Math.max(0,Math.min(DW,tx));ty=Math.max(0,Math.min(DH,ty));
+      var dx=tx-cx, dy=ty-cy, dist=Math.hypot(dx,dy);
+      if(dist>0.3){
+        var sp=Math.min(VMAX,dist*14), step=Math.min(dist,sp*dt), nx=cx+dx/dist*step, ny=cy+dy/dist*step;
+        stamp(cx,cy,nx,ny,simTime);
+        speed=step/dt;moving=true;cx=nx;cy=ny;
+      }else{moving=false;speed=0;}
+    }else{moving=false;speed=0;}
+    if(moving){
+      for(var k=0;k<2;k++){var a=Math.random()*6.283,v=40+Math.random()*90;
+        parts.push({x:cx+Math.cos(a)*CR*.8,y:cy+Math.sin(a)*CR*.8,vx:Math.cos(a)*v,vy:Math.sin(a)*v-20,life:.4+Math.random()*.25,max:.6});}
+    }
+    var p=pct();
+    if(T<=0){T=0;finish('time');}
+    else if(p>=DONE){finish('clean');}
+    setSound(moving?Math.min(1,.45+speed/VMAX*.55):0);
+  }else{
+    moving=false;speed=0;
+    if(state!=='ending')setSound(0);
+  }
+  if(state==='ending'){
+    setSound(0);
+    if(endReason==='clean')dirtAlpha=Math.max(0,dirtAlpha-dt/0.7);
+  }
+  // wet marks dry out
+  while(wetSegs.length&&simTime-wetSegs[0].t>1.6)wetSegs.shift();
+  for(var i=parts.length-1;i>=0;i--){var q=parts[i];q.life-=dt;if(q.life<=0){parts.splice(i,1);continue;}q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=160*dt;}
+  if(parts.length>160)parts.splice(0,parts.length-160);
+  for(var j=sparks.length-1;j>=0;j--){sparks[j].life-=dt;if(sparks[j].life<=0)sparks.splice(j,1);}
+  spin+=dt*(moving?14:2);
+  updateHud();
+}
+var lastTxt='',lastPct=-1;
+function fmtTime(t){var s=Math.ceil(t);return '0:'+(s<10?'0':'')+s;}
+function updateHud(){
+  var p=pct(), pi=Math.floor(p);
+  if(pi!==lastPct){lastPct=pi;$('pct').textContent=pi+'%';$('fill').style.width=Math.min(100,p/DONE*100)+'%';}
+  var tx=fmtTime(T);
+  if(tx!==lastTxt){lastTxt=tx;$('time').textContent=tx;$('time').classList.toggle('low',T<=10&&state==='play');}
+}
+
+function render(){
+  var g=ctx;
+  g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);
+  g.setTransform(dpr*u,0,0,dpr*u,0,0);g.imageSmoothingEnabled=true;
+  // wet sheen under dirt
+  if(wetSegs.length){
+    wctx.setTransform(1,0,0,1,0,0);wctx.clearRect(0,0,wet.width,wet.height);
+    wctx.lineCap='round';wctx.lineWidth=CR*2*S;
+    for(var i=0;i<wetSegs.length;i++){var s=wetSegs[i];wctx.globalAlpha=.28*Math.max(0,1-(simTime-s.t)/1.6);wctx.strokeStyle='#4d7da3';
+      wctx.beginPath();wctx.moveTo(s.x0*S,s.y0*S);wctx.lineTo(s.x1*S,s.y1*S);wctx.stroke();}
+    wctx.globalAlpha=1;
+    g.drawImage(wet,dX,dY,DW,DH);
+  }
+  if(dirtAlpha>0){g.globalAlpha=dirtAlpha;g.drawImage(dirt,dX,dY,DW,DH);g.globalAlpha=1;}
+  // sparkles
+  for(var j=0;j<sparks.length;j++){var sp=sparks[j],k=sp.life/sp.max,sz=2+5*Math.sin(k*3.14159);
+    g.save();g.translate(dX+sp.x,dY+sp.y);g.globalAlpha=k;g.fillStyle='#fff';g.beginPath();
+    g.moveTo(0,-sz);g.lineTo(sz*.25,-sz*.25);g.lineTo(sz,0);g.lineTo(sz*.25,sz*.25);g.lineTo(0,sz);g.lineTo(-sz*.25,sz*.25);g.lineTo(-sz,0);g.lineTo(-sz*.25,-sz*.25);g.closePath();g.fill();g.restore();}
+  g.globalAlpha=1;
+  // hose
+  var X=dX+cx, Y=dY+cy, hx=dX-10, hy=dY-22;
+  g.strokeStyle='#14532d';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(hx,hy);g.quadraticCurveTo((hx+X)/2,Math.max(hy,Y)+30,X,Y);g.stroke();
+  g.strokeStyle='#34a853';g.lineWidth=3;g.stroke();
+  g.fillStyle='#8a8f98';circ(g,hx,hy,6);g.fillStyle='#c7ccd4';circ(g,hx,hy,3);
+  // droplets
+  g.fillStyle='rgba(210,240,255,.85)';
+  for(var m=0;m<parts.length;m++){var q=parts[m];g.globalAlpha=Math.max(0,q.life/q.max);g.beginPath();g.arc(dX+q.x,dY+q.y,1.6,0,6.2832);g.fill();}
+  g.globalAlpha=1;
+  drawCleaner(X,Y);
+}
+function drawCleaner(X,Y){
+  var g=ctx;
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(X+3,Y+4,CR+1,CR,0,0,6.2832);g.fill();
+  g.fillStyle='#1f262d';circ(g,X,Y,CR);
+  g.fillStyle='#3b4651';circ(g,X,Y,CR-2.5);
+  // spinning arm hint
+  g.save();g.translate(X,Y);g.rotate(spin);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.lineCap='round';
+  g.beginPath();g.moveTo(-CR+5,0);g.lineTo(CR-5,0);g.stroke();g.restore();
+  g.fillStyle='#1c7be6';circ(g,X,Y,CR*.55);
+  g.fillStyle='#fff';g.font='900 8px system-ui,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('A&W',X,Y+.5);
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.5;g.beginPath();g.arc(X,Y,CR-1.5,3.6,5.2);g.stroke();
+}
+
+/* ================= flow ================= */
+function startRound(){
+  genDirt((Math.random()*1e9)|0);
+  T=TOTAL;cx=DW/2;cy=DH-70;parts.length=0;sparks.length=0;lastPct=-1;lastTxt='';
+  $('banner').classList.remove('show');
+  $('end').classList.add('hidden');$('start').classList.add('hidden');
+  $('hud').classList.remove('hidden');$('hint').classList.remove('hidden');
+  state='ready';updateHud();
+}
+function finish(reason){
+  if(state!=='play')return;
+  state='ending';endReason=reason;ptr.down=false;
+  var b=$('banner');b.textContent=reason==='clean'?'SPOTLESS!':"TIME'S UP!";b.classList.remove('show');void b.offsetWidth;b.classList.add('show');
+  chime(reason==='clean');
+  var elapsed=TOTAL-T;
+  setTimeout(function(){showEnd(reason,elapsed);},1400);
+}
+var RANKS=[['Garden Hose Hero',1],['Rookie',2],['Crew Member',3],['Pro Washer',4],['Driveway Legend',5]];
+function thumb(id,src,alpha){
+  var c=$(id),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);g.imageSmoothingEnabled=true;
+  g.drawImage(concrete,0,0,c.width,c.height);
+  if(alpha>0){g.globalAlpha=alpha;g.drawImage(src,0,0,c.width,c.height);g.globalAlpha=1;}
+}
+function showEnd(reason,elapsed){
+  var p=reason==='clean'?100:Math.floor(pct());
+  var st=p>=97?5:p>=90?4:p>=75?3:p>=50?2:1;
+  $('endTitle').textContent=reason==='clean'?'Driveway cleaned!':"Time's up!";
+  $('rank').textContent=RANKS[st-1][0];
+  $('stars').textContent=new Array(st+1).join('\u2605')+new Array(6-st).join('\u2606');
+  $('endPct').textContent=p+'%';
+  $('endTime').textContent=(reason==='clean'?elapsed:TOTAL).toFixed(1)+'s';
+  var best=0;try{best=parseInt(localStorage.getItem('awdw_best')||'0',10)||0;}catch(e){}
+  var nb=p>best;if(nb){best=p;try{localStorage.setItem('awdw_best',String(p));}catch(e){}}
+  $('best').textContent=nb?'New best!':'Best: '+best+'%';
+  thumb('tb',dirtBefore,1);thumb('ta',dirt,reason==='clean'?0:1);
+  $('hud').classList.add('hidden');$('hint').classList.add('hidden');$('banner').classList.remove('show');
+  $('end').classList.remove('hidden');$('end').scrollTop=0;
+  state='end';
+}
+
+/* ================= input ================= */
+function toLocal(e){var r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/u-dX,y:(e.clientY-r.top)/u-dY};}
+canvas.addEventListener('pointerdown',function(e){
+  if(state!=='ready'&&state!=='play')return;
+  e.preventDefault();
+  try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+  var l=toLocal(e);ptr.down=true;ptr.x=l.x;ptr.y=l.y;ptr.touch=(e.pointerType==='touch'||e.pointerType==='pen');
+  if(state==='ready'){state='play';$('hint').classList.add('hidden');}
+});
+canvas.addEventListener('pointermove',function(e){
+  if(!ptr.down)return;e.preventDefault();var l=toLocal(e);ptr.x=l.x;ptr.y=l.y;
+});
+function up(e){ptr.down=false;}
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('lostpointercapture',up);
+// no scroll / pull-to-refresh / zoom while playing
+document.addEventListener('touchmove',function(e){
+  if(state==='ready'||state==='play'||state==='ending'||state==='start'){e.preventDefault();}
+},{passive:false});
+['gesturestart','gesturechange','contextmenu','dblclick'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();});});
+
+$('play').addEventListener('click',function(){initAudio();startRound();});
+$('again').addEventListener('click',function(){initAudio();startRound();});
+
+/* ================= loop ================= */
+var last=0;
+function frame(t){
+  var dt=Math.min(0.05,Math.max(0,(t-last)/1000));last=t;
+  update(dt);render();requestAnimationFrame(frame);
+}
+resize();paintMute();genDirt((Math.random()*1e9)|0);
+requestAnimationFrame(function(t){last=t;requestAnimationFrame(frame);});
+
+// small hook for automated tests
+window.__aw={SPEC:SPEC,state:function(){return state;},pct:pct,timeLeft:function(){return T;},ptr:ptr,
+  update:update,startRound:startRound,pos:function(){return {cx:cx,cy:cy,dX:dX,dY:dY,u:u,DW:DW,DH:DH};},
+  cleanRect:function(x0,y0,x1,y1){ // used only to build the preview image
+    dctx.globalCompositeOperation='destination-out';dctx.fillStyle='#000';dctx.fillRect(x0*S,y0*S,(x1-x0)*S,(y1-y0)*S);
+    for(var y=Math.floor(y0/CELL);y<Math.min(GH,Math.ceil(y1/CELL));y++)for(var x=Math.floor(x0/CELL);x<Math.min(GW,Math.ceil(x1/CELL));x++){var i=y*GW+x;if(!grid[i]){grid[i]=1;cleaned++;}}
+  }};
+})();
+</script>
+</body>
+</html>
